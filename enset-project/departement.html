@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Département ESB — ENSET Douala</title>
+<meta name="description" content="Enseignements Scientifiques de Base — Mathématiques, physique, chimie et sciences appliquées. Département de l'ENSET de Douala."/>
+
+<!-- CSS site principal (navbar, announce bar réutilisées) -->
+<link rel="stylesheet" href="assets/css/enset-styles.css"/>
+<!-- CSS dédié à la page département -->
+<link rel="stylesheet" href="assets/css/dept-styles.css"/>
+</head>
+<body class="dept-page">
+
+<!-- ── Barre de progression de lecture ── -->
+<div class="dept-progress" id="dept-progress"></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     NAVBAR (réutilisée du site principal)
+══════════════════════════════════════════════════════════ -->
+<nav class="enset-navbar">
+  <div class="enset-container-wide">
+    <div class="enset-navbar__inner">
+      <a href="index.html" class="enset-logo">
+        <img
+          src="https://enset-douala.cm/wp-content/uploads/2025/07/LOGO-ENSET-UNIVERSITE-DOUALA-400x89.png"
+          alt="Logo ENSET Douala" class="enset-logo__img"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+        />
+        <div class="enset-logo__fallback" style="display:none;">EN<br>SET</div>
+        <div class="enset-logo__text">
+          <span class="enset-logo__name">ENSET Douala</span>
+          <span class="enset-logo__sub">École Normale Supérieure Technique</span>
+        </div>
+      </a>
+
+      <ul class="enset-nav-menu">
+        <li class="enset-nav-item"><a href="index.html#" class="enset-nav-link">À Propos <span class="enset-nav-caret">▼</span></a>
+          <div class="enset-dropdown">
+            <a href="#">Mot de bienvenue <span>→</span></a>
+            <a href="#">Présentation <span>→</span></a>
+            <a href="#">Organigramme <span>→</span></a>
+          </div>
+        </li>
+        <li class="enset-nav-item"><a href="#" class="enset-nav-link" style="color:var(--enset-primary);">Départements <span class="enset-nav-caret">▼</span></a>
+          <div class="enset-dropdown">
+            <a href="departement.html" style="color:var(--enset-primary);">Sciences de Base (ESB) <span>→</span></a>
+            <a href="#">Industrie Textile (ITH) <span>→</span></a>
+            <a href="#">Génie Forestier (GFO) <span>→</span></a>
+            <a href="#">Économie Sociale (ESF) <span>→</span></a>
+          </div>
+        </li>
+        <li class="enset-nav-item"><a href="#" class="enset-nav-link">Pôles de Formation</a></li>
+        <li class="enset-nav-item"><a href="#" class="enset-nav-link">Recherche</a></li>
+        <li class="enset-nav-item"><a href="#" class="enset-nav-link">Blog</a></li>
+        <li class="enset-nav-item"><a href="#" class="enset-nav-link">Contacts</a></li>
+      </ul>
+
+      <div class="enset-nav-actions">
+        <a href="#" class="enset-btn enset-btn--outline">Fiches & Formulaires</a>
+        <a href="https://enset-douala.cm/wp-content/uploads/2025/07/Formulaire-de-Demande-dInscription-ENSET-de-Douala-2025-2026.pdf"
+           target="_blank" class="enset-btn enset-btn--primary">
+          Pré-inscription <span class="enset-btn__arrow">→</span>
+        </a>
+      </div>
+
+      <button class="enset-hamburger"
+        onclick="document.getElementById('dept-mob-nav').classList.toggle('enset-is-open')"
+        aria-label="Menu mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Menu mobile -->
+<div class="enset-mobile-nav" id="dept-mob-nav">
+  <div class="enset-mobile-nav__head">
+    <a href="index.html" class="enset-logo">
+      <div class="enset-logo__text"><span class="enset-logo__name">ENSET Douala</span></div>
+    </a>
+    <button class="enset-mobile-nav__close"
+      onclick="document.getElementById('dept-mob-nav').classList.remove('enset-is-open')">✕</button>
+  </div>
+  <div class="enset-mobile-nav__body">
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="#">À Propos</a></li>
+      <li><a href="#" style="color:var(--enset-primary);">Départements</a></li>
+      <li><a href="#">Pôles de Formation</a></li>
+      <li><a href="#">Recherche</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Contacts</a></li>
+    </ul>
+  </div>
+  <div class="enset-mobile-nav__footer">
+    <a href="https://enset-douala.cm/wp-content/uploads/2025/07/Formulaire-de-Demande-dInscription-ENSET-de-Douala-2025-2026.pdf"
+       target="_blank" class="enset-btn enset-btn--primary" style="justify-content:center;">
+      Pré-inscription 2025–2026 →
+    </a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     BREADCRUMB
+══════════════════════════════════════════════════════════ -->
+<div class="dept-breadcrumb">
+  <div class="dept-container-wide">
+    <div class="dept-breadcrumb__inner">
+      <div class="dept-breadcrumb__item">
+        <a href="index.html">🏠 Accueil</a>
+        <span class="dept-breadcrumb__sep">›</span>
+        <a href="#">Départements</a>
+        <span class="dept-breadcrumb__sep">›</span>
+      </div>
+      <span class="dept-breadcrumb__current">Enseignements Scientifiques de Base</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO DÉPARTEMENT
+══════════════════════════════════════════════════════════ -->
+<section class="dept-hero" id="dept-top">
+
+  <!-- Photo de profil du département (fond) -->
+  <img
+    src="https://enset-douala.cm/wp-content/uploads/2025/07/ENSET-IA10-600x333.jpeg"
+    alt="Département ESB — ENSET Douala"
+    class="dept-hero__bg"
+    onerror="this.style.display='none'"
+  />
+  <div class="dept-hero__pattern"></div>
+  <div class="dept-hero__overlay"></div>
+
+  <!-- Panneau stats (droite) -->
+  <div class="dept-hero__aside">
+    <div class="dept-hero__aside-label">Chiffres du département</div>
+    <div class="dept-hero__aside-stat">
+      <span class="dept-hero__aside-num">12</span>
+      <span class="dept-hero__aside-lbl">Filières proposées</span>
+    </div>
+    <div class="dept-hero__aside-stat">
+      <span class="dept-hero__aside-num">28</span>
+      <span class="dept-hero__aside-lbl">Enseignants permanents</span>
+    </div>
+    <div class="dept-hero__aside-stat">
+      <span class="dept-hero__aside-num">94%</span>
+      <span class="dept-hero__aside-lbl">Taux d'insertion professionnelle</span>
+    </div>
+    <div class="dept-hero__aside-stat">
+      <span class="dept-hero__aside-num">1979</span>
+      <span class="dept-hero__aside-lbl">Année de création</span>
+    </div>
+  </div>
+
+  <!-- Contenu héro -->
+  <div class="dept-hero__content">
+    <div class="dept-hero__code dept-anim dept-anim-d1">ESB · Département</div>
+    <h1 class="dept-hero__title dept-anim dept-anim-d2">
+      Enseignements<br>Scientifiques<br><em>de Base</em>
+    </h1>
+    <p class="dept-hero__subtitle dept-anim dept-anim-d3">
+      Mathématiques, physique, chimie et sciences appliquées — les fondements indispensables de toute formation technique et professionnelle de haut niveau.
+    </p>
+    <div class="dept-hero__actions dept-anim dept-anim-d4">
+      <a href="#dept-filieres" class="dept-btn dept-btn--primary">
+        Voir les filières <span class="dept-btn__arr">→</span>
+      </a>
+      <a href="#dept-chef" class="dept-btn dept-btn--outline-white">Mot du Chef</a>
+      <a href="https://enset-douala.cm/wp-content/uploads/2025/07/Formulaire-de-Demande-dInscription-ENSET-de-Douala-2025-2026.pdf"
+         target="_blank" class="dept-btn dept-btn--outline-white">Candidater</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SOUS-NAVIGATION ANCRES
+══════════════════════════════════════════════════════════ -->
+<nav class="dept-subnav" aria-label="Navigation de la page">
+  <div class="dept-container-wide">
+    <div class="dept-subnav__inner">
+      <a href="#dept-chef"      class="dept-subnav__link dept-active">Mot du Chef</a>
+      <a href="#dept-filieres"  class="dept-subnav__link">Filières</a>
+      <a href="#dept-debouches" class="dept-subnav__link">Débouchés</a>
+      <a href="#dept-galerie"   class="dept-subnav__link">Galerie</a>
+      <a href="#dept-candidater" class="dept-subnav__link">Candidater</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════
+     PROFIL CHEF + MOT DU CHEF
+══════════════════════════════════════════════════════════ -->
+<section class="dept-chef-section" id="dept-chef">
+  <div class="dept-container">
+    <div class="dept-chef-grid">
+
+      <!-- ── Carte profil chef de département ── -->
+      <div class="dept-chef-card">
+
+        <!-- Photo du chef — remplacer l'URL par la vraie photo -->
+        <div class="dept-chef-card__photo-wrap">
+          <img
+            src="https://enset-douala.cm/wp-content/uploads/2025/06/thumb-enset-400x257.jpg"
+            alt="Prof. Jean-Baptiste Nouga Bissouè — Chef du Département ESB"
+            class="dept-chef-card__photo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="dept-chef-card__photo-placeholder" style="display:none;">👤</div>
+          <div class="dept-chef-card__overlay"></div>
+          <span class="dept-chef-card__photo-badge">Chef de Département</span>
+        </div>
+
+        <div class="dept-chef-card__body">
+          <div class="dept-chef-card__name">Prof. Jean-Baptiste Nouga Bissouè</div>
+          <div class="dept-chef-card__role">Chef du Département ESB · Professeur Titulaire</div>
+
+          <div class="dept-chef-card__info">
+            <span class="dept-chef-card__info-ic">🎓</span>
+            Doctorat en Mathématiques — Univ. de Yaoundé I
+          </div>
+          <div class="dept-chef-card__info">
+            <span class="dept-chef-card__info-ic">📚</span>
+            20+ ans d'expérience académique
+          </div>
+          <div class="dept-chef-card__info">
+            <span class="dept-chef-card__info-ic">🔬</span>
+            Labo. : Mathématiques & TIC (LMTIC)
+          </div>
+          <div class="dept-chef-card__info">
+            <span class="dept-chef-card__info-ic">📍</span>
+            Bureau A204 — Bâtiment Administratif
+          </div>
+
+          <div class="dept-chef-card__contact">
+            <a href="mailto:esb@enset-douala.cm" class="dept-btn dept-btn--primary" style="font-size:.8rem; padding:9px 18px;">
+              ✉ Envoyer un message
+            </a>
+            <a href="tel:+237699753095" class="dept-btn dept-btn--outline" style="font-size:.8rem; padding:9px 18px;">
+              📞 +237 699 75 30 95
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Mot du chef de département ── -->
+      <div class="dept-chef-word">
+        <div class="dept-tag dept-chef-word__tag">Mot du Chef de Département</div>
+        <h2 class="dept-h2 dept-chef-word__title">
+          Un socle scientifique<br>pour bâtir <em>l'excellence</em>
+        </h2>
+
+        <div class="dept-chef-word__quote">
+          <span class="dept-chef-word__quote-mark">"</span>
+          <p class="dept-chef-word__quote-text">
+            Les sciences de base ne sont pas une fin en soi — elles sont la fondation sur laquelle s'élève toute compétence technique et toute pensée innovante. À l'ENSET, nous formons des esprits rigoureux capables de comprendre, d'enseigner et de faire progresser la science au service du développement du Cameroun et de l'Afrique.
+          </p>
+        </div>
+
+        <p class="dept-chef-word__body">
+          Le Département des Enseignements Scientifiques de Base (ESB) constitue la colonne vertébrale de l'ENSET de Douala. Depuis sa création, il a pour mission centrale d'assurer une formation académique rigoureuse en mathématiques, physique, chimie et sciences de la vie, indispensable à tout parcours d'enseignement technique et professionnel.
+        </p>
+        <p class="dept-chef-word__body">
+          Nos enseignants, tous titulaires de doctorats et reconnus dans leurs disciplines, s'investissent quotidiennement pour transmettre non seulement des savoirs, mais aussi des savoir-faire pédagogiques qui permettront à nos étudiants d'exceller dans leurs futures fonctions d'enseignants, d'ingénieurs et de chercheurs.
+        </p>
+        <p class="dept-chef-word__body">
+          Notre département s'est également engagé dans une transformation numérique active, intégrant l'intelligence artificielle, la modélisation scientifique et les technologies de l'information dans ses curricula. Ce virage vers l'innovation pédagogique nous place à l'avant-garde de l'enseignement des sciences en Afrique centrale.
+        </p>
+        <p class="dept-chef-word__body">
+          Je vous invite à découvrir nos filières, à rencontrer nos équipes enseignantes et à rejoindre une communauté scientifique passionnée et engagée pour l'avenir du système éducatif camerounais.
+        </p>
+
+        <!-- Signature -->
+        <div class="dept-chef-word__sig">
+          <div class="dept-chef-word__sig-av">
+            <span class="dept-chef-word__sig-initials">NB</span>
+          </div>
+          <div>
+            <div class="dept-chef-word__sig-name">Prof. Jean-Baptiste Nouga Bissouè</div>
+            <div class="dept-chef-word__sig-role">Chef du Département ESB · ENSET Douala</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FILIÈRES DU DÉPARTEMENT
+══════════════════════════════════════════════════════════ -->
+<section class="dept-filieres" id="dept-filieres">
+  <div class="dept-container">
+
+    <div class="dept-filieres__head">
+      <div>
+        <div class="dept-tag dept-tag--light" style="margin-bottom:14px;">Formations proposées</div>
+        <h2 class="dept-h2 dept-h2--white">Nos filières d'<em>excellence</em></h2>
+      </div>
+      <a href="https://enset-douala.cm/poles-de-formation/" class="dept-btn dept-btn--outline-white">
+        Tous les pôles <span class="dept-btn__arr">→</span>
+      </a>
+    </div>
+
+    <div class="dept-filieres__grid">
+
+      <!-- Filière 1 -->
+      <div class="dept-filiere">
+        <div class="dept-filiere__top-bar"></div>
+        <div class="dept-filiere__level">Licence · Bac+3</div>
+        <div class="dept-filiere__title">Mathématiques & Applications</div>
+        <p class="dept-filiere__desc">
+          Algèbre, analyse, probabilités et statistiques. Formation à l'enseignement des mathématiques dans le secondaire technique et à la modélisation mathématique.
+        </p>
+        <div class="dept-filiere__meta">
+          <div class="dept-filiere__meta-row">
+            <span>⏱</span> <strong>6 semestres</strong> · dont 1 stage professionnel
+          </div>
+          <div class="dept-filiere__meta-row">
+            <span>📋</span> <strong>Concours</strong> + dossier académique
+          </div>
+          <div class="dept-filiere__meta-row">
+            <span>👥</span> <strong>30 places</strong> par promotion
+          </div>
+        </div>
+        <a href="#" class="dept-filiere__link">Programme détaillé <span class="dept-btn__arr">→</span></a>
+      </div>
+
+      <!-- Filière 2 -->
+      <div class="dept-filiere">
+        <div class="dept-filiere__top-bar"></div>
+        <div class="dept-filiere__level">Licence · Bac+3</div>
+        <div class="dept-filiere__title">Physique & Sciences de la Matière</div>
+        <p class="dept-filiere__desc">
+          Mécanique, thermodynamique, électromagnétisme et optique. Prépare à l'enseignement de la physique et à la recherche en sciences des matériaux.
+        </p>
+        <div class="dept-filiere__meta">
+          <div class="dept-filiere__meta-row">
+            <span>⏱</span> <strong>6 semestres</strong> · dont 1 stage professionnel
+          </div>
+          <div class="dept-filiere__meta-row">
+            <span>📋</span> <strong>Concours</strong> + dossier académique
+          </div>
+          <div class="dept-filiere__meta-row">
+            <span>👥</span> <strong>25 places</strong> par promotion
+          </div>
+        </div>
+        <a href="#" class="dept-filiere__link">Programme détaillé <span class="dept-btn__arr">→</span></a>
+      </div>
+
+      <!-- Filière 3 -->
+      <div class="dept-filiere">
+        <div class="dept-filiere__top-bar"></div>
+        <div class="dept-filiere__level">Licence · Bac+3</div>
+        <div class="dept-filiere__title">Chimie & Sciences des Matériaux</div>
+        <p class="dept-filiere__desc">
+          Chimie organique, inorganique, analytique et physico-chimie. Formation orientée vers l'enseignement et l'industrie chimique et pharmaceutique africaine.
+        </p>
+        <div class="dept-filiere__meta">
+          <div class="dept-filiere__meta-row">
+            <span>⏱</span> <strong>6 semestres</strong> · dont 1 stage professionnel
+          </div>
+          <div class="dept-filiere__meta-row">
+            <span>📋</span> <strong>Concours</strong> + dossier académique
+          </div>
+          <div class="dept-filiere__meta-row">
+            <span>👥</span> <strong>25 places</strong> par promotion
+          </div>
+        </div>
+        <a href="#" class="dept-filiere__link">Programme détaillé <span class="dept-btn__arr">→</span></a>
+      </div>
+
+      <!-- Filière 4 -->
+      <div class="dept-filiere">
+        <div class="dept-filiere__top-bar"></div>
+        <div class="dept-filiere__level">Master · Bac+5</div>
+        <div class="dept-filiere__title">Didactique des Sciences & Ingénierie Pédagogique</div>
+        <p class="dept-filiere__desc">
+          Conception de curricula scientifiques, évaluation des apprentissages, pédagogie active et intégration du numérique dans l'enseignement des sciences.
+        </p>
+        <div class="dept-filiere__meta">
+          <div class="dept-filiere__meta-row">
+            <span>⏱</span> <strong>4 semestres</strong> · mémoire de recherche
+          </div>
+          <div class="dept-filiere__meta-row">
+            <span>📋</span> <strong>Licence ESB</strong> ou équivalent requis
+          </div>
+          <div class="dept-filiere__meta-row">
+            <span>👥</span> <strong>20 places</strong> par promotion
+          </div>
+        </div>
+        <a href="#" class="dept-filiere__link">Programme détaillé <span class="dept-btn__arr">→</span></a>
+      </div>
+
+      <!-- Filière 5 -->
+      <div class="dept-filiere">
+        <div class="dept-filiere__top-bar"></div>
+        <div class="dept-filiere__level">Master · Bac+5</div>
+        <div class="dept-filiere__title">IA & Modélisation Scientifique</div>
+        <p class="dept-filiere__desc">
+          Machine learning appliqué aux sciences, simulation numérique, traitement de données scientifiques. Nouveau programme en partenariat avec des universités européennes.
+        </p>
+        <div class="dept-filiere__meta">
+          <div class="dept-filiere__meta-row">
+            <span>⏱</span> <strong>4 semestres</strong> · projet de fin d'études
+          </div>
+          <div class="dept-filiere__meta-row">
+            <span>📋</span> <strong>Licence Physique/Maths/Info</strong> requise
+          </div>
+          <div class="dept-filiere__meta-row">
+            <span>👥</span> <strong>18 places</strong> par promotion
+          </div>
+        </div>
+        <a href="#" class="dept-filiere__link">Programme détaillé <span class="dept-btn__arr">→</span></a>
+      </div>
+
+      <!-- Filière 6 -->
+      <div class="dept-filiere">
+        <div class="dept-filiere__top-bar"></div>
+        <div class="dept-filiere__level">Formation Continue</div>
+        <div class="dept-filiere__title">Perfectionnement Enseignants Sciences</div>
+        <p class="dept-filiere__desc">
+          Programme court de 3 à 6 mois destiné aux enseignants du secondaire souhaitant actualiser leurs compétences en sciences fondamentales et pédagogie numérique.
+        </p>
+        <div class="dept-filiere__meta">
+          <div class="dept-filiere__meta-row">
+            <span>⏱</span> <strong>3 à 6 mois</strong> · modules flexibles
+          </div>
+          <div class="dept-filiere__meta-row">
+            <span>📋</span> <strong>CAPES ou équivalent</strong> requis
+          </div>
+          <div class="dept-filiere__meta-row">
+            <span>👥</span> <strong>Sessions</strong> janvier & juillet
+          </div>
+        </div>
+        <a href="#" class="dept-filiere__link">Programme détaillé <span class="dept-btn__arr">→</span></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     DÉBOUCHÉS
+══════════════════════════════════════════════════════════ -->
+<section class="dept-debouches" id="dept-debouches">
+  <div class="dept-container">
+
+    <div class="dept-debouches__head">
+      <div class="dept-tag" style="margin-bottom:14px;">Après le diplôme</div>
+      <h2 class="dept-h2">Débouchés <em>professionnels</em></h2>
+    </div>
+
+    <div class="dept-debouches__layout">
+
+      <!-- Grille des débouchés -->
+      <div class="dept-debouches__grid">
+
+        <div class="dept-debouche">
+          <span class="dept-debouche__num">01</span>
+          <div class="dept-debouche__body">
+            <span class="dept-debouche__icon">🏫</span>
+            <div class="dept-debouche__title">Professeur de lycée technique</div>
+            <p class="dept-debouche__desc">Enseigner les sciences (maths, physique, chimie) dans les lycées techniques et d'enseignement professionnel du Cameroun et d'Afrique centrale.</p>
+          </div>
+        </div>
+
+        <div class="dept-debouche">
+          <span class="dept-debouche__num">02</span>
+          <div class="dept-debouche__body">
+            <span class="dept-debouche__icon">🎓</span>
+            <div class="dept-debouche__title">Chargé de cours universitaire</div>
+            <p class="dept-debouche__desc">Intégrer le corps enseignant des universités camerounaises ou africaines en tant qu'assistant ou maître-assistant en sciences fondamentales.</p>
+          </div>
+        </div>
+
+        <div class="dept-debouche">
+          <span class="dept-debouche__num">03</span>
+          <div class="dept-debouche__body">
+            <span class="dept-debouche__icon">🔬</span>
+            <div class="dept-debouche__title">Chercheur scientifique</div>
+            <p class="dept-debouche__desc">Rejoindre un laboratoire de recherche national ou international, notamment en sciences des matériaux, chimie industrielle ou physique appliquée.</p>
+          </div>
+        </div>
+
+        <div class="dept-debouche">
+          <span class="dept-debouche__num">04</span>
+          <div class="dept-debouche__body">
+            <span class="dept-debouche__icon">🤖</span>
+            <div class="dept-debouche__title">Ingénieur données & IA</div>
+            <p class="dept-debouche__desc">Appliquer les modèles mathématiques et scientifiques dans des secteurs technologiques innovants : fintech, e-santé, agritech, smart cities.</p>
+          </div>
+        </div>
+
+        <div class="dept-debouche">
+          <span class="dept-debouche__num">05</span>
+          <div class="dept-debouche__body">
+            <span class="dept-debouche__icon">📋</span>
+            <div class="dept-debouche__title">Inspecteur pédagogique</div>
+            <p class="dept-debouche__desc">Intégrer le MINESUP ou le MINEDUB en tant qu'inspecteur des enseignements scientifiques, accompagner et évaluer les enseignants sur le terrain.</p>
+          </div>
+        </div>
+
+        <div class="dept-debouche">
+          <span class="dept-debouche__num">06</span>
+          <div class="dept-debouche__body">
+            <span class="dept-debouche__icon">🏭</span>
+            <div class="dept-debouche__title">Expert en industrie & bureaux d'études</div>
+            <p class="dept-debouche__desc">Travailler dans des entreprises industrielles, des bureaux d'études ou des organismes publics nécessitant des compétences scientifiques avancées.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Panneau secteurs + taux -->
+      <div class="dept-debouches__panel">
+        <div class="dept-debouches__panel-head">
+          <span class="dept-debouches__panel-title">Secteurs d'emploi</span>
+        </div>
+        <ul class="dept-sector-list">
+          <li class="dept-sector"><span class="dept-sector__dot"></span>Éducation nationale & Universités</li>
+          <li class="dept-sector"><span class="dept-sector__dot"></span>Recherche scientifique</li>
+          <li class="dept-sector"><span class="dept-sector__dot"></span>Industries chimiques & pharmaceutiques</li>
+          <li class="dept-sector"><span class="dept-sector__dot"></span>Entreprises technologiques & IA</li>
+          <li class="dept-sector"><span class="dept-sector__dot"></span>Énergie & environnement</li>
+          <li class="dept-sector"><span class="dept-sector__dot"></span>Inspection & administration scolaire</li>
+          <li class="dept-sector"><span class="dept-sector__dot"></span>ONG & coopération internationale</li>
+        </ul>
+        <div class="dept-insertion">
+          <div class="dept-insertion__num">94%</div>
+          <div class="dept-insertion__lbl">Taux d'insertion professionnelle à 12 mois (promo 2022–2023)</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     GALERIE DU DÉPARTEMENT
+══════════════════════════════════════════════════════════ -->
+<section class="dept-gallery" id="dept-galerie">
+  <div class="dept-container">
+
+    <div class="dept-gallery__head">
+      <div>
+        <div class="dept-tag" style="margin-bottom:14px;">Galerie</div>
+        <h2 class="dept-h2">La vie au département <em>ESB</em></h2>
+      </div>
+      <a href="#" class="dept-btn dept-btn--outline">
+        Voir toutes les photos <span class="dept-btn__arr">→</span>
+      </a>
+    </div>
+
+    <div class="dept-gallery__grid">
+
+      <!-- Image grande (1) -->
+      <div class="dept-gal-item" data-caption="Amphi 100 — Séminaire IA pour enseignants, juillet 2025"
+           onclick="deptOpenLb(this)">
+        <img
+          src="https://enset-douala.cm/wp-content/uploads/2025/07/ENSET-IA10-600x333.jpeg"
+          alt="Séminaire IA ENSET"
+          class="dept-gal-item__img"
+          onerror="this.outerHTML='<div class=\'dept-gal-item__placeholder\'><span class=\'dept-gal-item__placeholder-icon\'>🎓</span>Amphi 100 — Séminaire IA</div>'"
+        />
+        <div class="dept-gal-item__zoom">🔍</div>
+        <div class="dept-gal-item__caption">Amphi 100 — Séminaire IA pour enseignants, juillet 2025</div>
+      </div>
+
+      <!-- Image (2) -->
+      <div class="dept-gal-item" data-caption="Laboratoire de physique — TP étudiants"
+           onclick="deptOpenLb(this)">
+        <img
+          src="https://enset-douala.cm/wp-content/uploads/2025/07/seminaire-pedagogique-enset-600x333.jpg"
+          alt="Séminaire pédagogique ENSET"
+          class="dept-gal-item__img"
+          onerror="this.outerHTML='<div class=\'dept-gal-item__placeholder\'><span class=\'dept-gal-item__placeholder-icon\'>🔬</span>Labo physique — TP</div>'"
+        />
+        <div class="dept-gal-item__zoom">🔍</div>
+        <div class="dept-gal-item__caption">Séminaire pédagogique — fondamentaux IA</div>
+      </div>
+
+      <!-- Image (3) -->
+      <div class="dept-gal-item" data-caption="Cours de chimie — amphi principal"
+           onclick="deptOpenLb(this)">
+        <img
+          src="https://enset-douala.cm/wp-content/uploads/2025/06/thumb-enset-400x257.jpg"
+          alt="À propos ENSET"
+          class="dept-gal-item__img"
+          onerror="this.outerHTML='<div class=\'dept-gal-item__placeholder\'><span class=\'dept-gal-item__placeholder-icon\'>⚗️</span>Cours de chimie</div>'"
+        />
+        <div class="dept-gal-item__zoom">🔍</div>
+        <div class="dept-gal-item__caption">Cours magistral — amphi principal</div>
+      </div>
+
+      <!-- Image (4) -->
+      <div class="dept-gal-item" data-caption="Étudiants en salle informatique"
+           onclick="deptOpenLb(this)">
+        <img
+          src="https://enset-douala.cm/wp-content/uploads/2025/07/S-02-scaled-600x333.jpg"
+          alt="ENSET campus"
+          class="dept-gal-item__img"
+          onerror="this.outerHTML='<div class=\'dept-gal-item__placeholder\'><span class=\'dept-gal-item__placeholder-icon\'>💻</span>Salle informatique</div>'"
+        />
+        <div class="dept-gal-item__zoom">🔍</div>
+        <div class="dept-gal-item__caption">Travaux pratiques informatique</div>
+      </div>
+
+      <!-- Image (5) -->
+      <div class="dept-gal-item" data-caption="Étudiants sur le campus ENSET"
+           onclick="deptOpenLb(this)">
+        <img
+          src="https://enset-douala.cm/wp-content/uploads/2025/06/etudiants-enset-400x257.jpg"
+          alt="Étudiants ENSET"
+          class="dept-gal-item__img"
+          onerror="this.outerHTML='<div class=\'dept-gal-item__placeholder\'><span class=\'dept-gal-item__placeholder-icon\'>👨‍🎓</span>Campus ENSET</div>'"
+        />
+        <div class="dept-gal-item__zoom">🔍</div>
+        <div class="dept-gal-item__caption">Étudiants sur le campus ENSET Douala</div>
+      </div>
+
+      <!-- Image (6) -->
+      <div class="dept-gal-item" data-caption="Modélisation climatique — Département ESB"
+           onclick="deptOpenLb(this)">
+        <img
+          src="https://enset-douala.cm/wp-content/uploads/2025/06/Image_fx-11-600x333.png"
+          alt="Changement climatique ESB"
+          class="dept-gal-item__img"
+          onerror="this.outerHTML='<div class=\'dept-gal-item__placeholder\'><span class=\'dept-gal-item__placeholder-icon\'>🌍</span>Recherche climatique</div>'"
+        />
+        <div class="dept-gal-item__zoom">🔍</div>
+        <div class="dept-gal-item__caption">Recherche — impact climatique sur les écosystèmes</div>
+      </div>
+
+      <!-- Image (7) -->
+      <div class="dept-gal-item" data-caption="IA & Sciences — atelier numérique ESB"
+           onclick="deptOpenLb(this)">
+        <img
+          src="https://enset-douala.cm/wp-content/uploads/2025/06/Image_fx-9-600x333.png"
+          alt="IA et sciences ESB"
+          class="dept-gal-item__img"
+          onerror="this.outerHTML='<div class=\'dept-gal-item__placeholder\'><span class=\'dept-gal-item__placeholder-icon\'>🤖</span>Atelier IA & Sciences</div>'"
+        />
+        <div class="dept-gal-item__zoom">🔍</div>
+        <div class="dept-gal-item__caption">IA & Modélisation scientifique — atelier numérique</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Lightbox ── -->
+<div class="dept-lightbox" id="dept-lightbox" onclick="deptCloseLb(event)">
+  <img src="" alt="" class="dept-lightbox__img" id="dept-lb-img"/>
+  <button class="dept-lightbox__close" onclick="deptCloseLb(event, true)">✕</button>
+  <div class="dept-lightbox__caption" id="dept-lb-caption"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     CTA CANDIDATURE
+══════════════════════════════════════════════════════════ -->
+<section class="dept-cta" id="dept-candidater">
+  <div class="dept-cta__pattern"></div>
+  <div class="dept-container dept-cta__inner">
+    <div class="dept-tag dept-tag--light">Rejoindre le département ESB</div>
+    <h2 class="dept-h2 dept-h2--white" style="margin-top:16px;">
+      Prêt à devenir un pilier<br>des <em>sciences en Afrique</em> ?
+    </h2>
+    <p class="dept-lead dept-lead--light" style="margin-top:14px;">
+      Candidatez pour la rentrée académique 2025–2026. Les inscriptions sont ouvertes pour toutes nos filières de Licence et de Master.
+    </p>
+    <div class="dept-cta__actions">
+      <a href="https://enset-douala.cm/wp-content/uploads/2025/07/Formulaire-de-Demande-dInscription-ENSET-de-Douala-2025-2026.pdf"
+         target="_blank" class="dept-btn dept-btn--primary">
+        Formulaire de pré-inscription <span class="dept-btn__arr">→</span>
+      </a>
+      <a href="https://enset-douala.cm/wp-content/uploads/2025/06/Nos-Departements_ENSETDOUALA.pdf"
+         target="_blank" class="dept-btn dept-btn--outline-white">
+        Télécharger la brochure
+      </a>
+      <a href="mailto:esb@enset-douala.cm" class="dept-btn dept-btn--outline-white">
+        Contacter le département
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     MINI FOOTER
+══════════════════════════════════════════════════════════ -->
+<footer class="dept-footer">
+  <div class="dept-container-wide">
+    <div class="dept-footer__inner">
+      <span class="dept-footer__copy">
+        © 2025 ENSET Douala · Département ESB — Université de Douala
+      </span>
+      <div class="dept-footer__links">
+        <a href="index.html">Accueil</a>
+        <a href="#">Tous les départements</a>
+        <a href="https://enset-douala.cm/contact/">Contact</a>
+        <a href="#">Mentions légales</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════════════════════ -->
+<script>
+/* ── Barre de progression lecture ── */
+(function(){
+  var bar = document.getElementById('dept-progress');
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? (window.scrollY / h) * 100 : 0;
+    bar.style.width = p + '%';
+  }, { passive: true });
+})();
+
+/* ── Sous-nav : lien actif au scroll ── */
+(function(){
+  var links = document.querySelectorAll('.dept-subnav__link');
+  var sections = ['dept-chef','dept-filieres','dept-debouches','dept-galerie','dept-candidater'];
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY + 120;
+    var active = sections[0];
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.offsetTop <= y) active = id;
+    });
+    links.forEach(function(l){
+      l.classList.toggle('dept-active', l.getAttribute('href') === '#'+active);
+    });
+  }, { passive: true });
+})();
+
+/* ── Lightbox ── */
+function deptOpenLb(item){
+  var img   = item.querySelector('.dept-gal-item__img');
+  var cap   = item.getAttribute('data-caption') || '';
+  var lb    = document.getElementById('dept-lightbox');
+  var lbImg = document.getElementById('dept-lb-img');
+  var lbCap = document.getElementById('dept-lb-caption');
+  if(img){ lbImg.src = img.src; lbImg.alt = img.alt; }
+  lbCap.textContent = cap;
+  lb.classList.add('dept-lb-open');
+  document.body.style.overflow = 'hidden';
+}
+function deptCloseLb(e, force){
+  if(force || e.target === document.getElementById('dept-lightbox')){
+    document.getElementById('dept-lightbox').classList.remove('dept-lb-open');
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') deptCloseLb(e, true);
+});
+</script>
+
+</body>
+</html>
